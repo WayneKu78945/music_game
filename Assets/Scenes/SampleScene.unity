@@ -153,7 +153,7 @@ MonoBehaviour:
   hitKey: 15
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 0
 --- !u!61 &15071225
@@ -380,7 +380,7 @@ MonoBehaviour:
   hitKey: 18
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 1
 --- !u!61 &123136296
@@ -538,7 +538,7 @@ MonoBehaviour:
   hitKey: 15
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 2
 --- !u!61 &138599668
@@ -898,10 +898,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1786915649}
-  startDelay: 1
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 2
-  noteSpeed: 4
+  chart: []
 --- !u!4 &523268531
 Transform:
   m_ObjectHideFlags: 0
@@ -1101,10 +1100,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 2097348449}
-  startDelay: 3
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 1
-  noteSpeed: 2
+  chart:
+  - hitTime: 1.5
+    speed: 5
+  - hitTime: 2.05
+    speed: 5
+  - hitTime: 2.6
+    speed: 5
+  - hitTime: 0
+    speed: 0
 --- !u!1 &699124520
 GameObject:
   m_ObjectHideFlags: 0
@@ -1136,10 +1142,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 138599667}
-  startDelay: 1
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 3
-  noteSpeed: 2
+  chart: []
 --- !u!4 &699124522
 Transform:
   m_ObjectHideFlags: 0
@@ -1201,10 +1206,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 15071224}
-  startDelay: 1
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 1
-  noteSpeed: 2
+  chart: []
 --- !u!1 &739122352
 GameObject:
   m_ObjectHideFlags: 0
@@ -1270,10 +1274,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 123136295}
-  startDelay: 5
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 0
-  noteSpeed: 4
+  chart: []
 --- !u!4 &751149861
 Transform:
   m_ObjectHideFlags: 0
@@ -1335,10 +1338,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1303771711}
-  startDelay: 5
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 1
-  noteSpeed: 2
+  chart: []
 --- !u!1 &790859871
 GameObject:
   m_ObjectHideFlags: 0
@@ -1373,7 +1375,7 @@ MonoBehaviour:
   hitKey: 33
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 1
 --- !u!61 &790859873
@@ -1528,10 +1530,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1669551056}
-  startDelay: 1
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 0
-  noteSpeed: 4
+  chart: []
 --- !u!4 &818280812
 Transform:
   m_ObjectHideFlags: 0
@@ -1578,10 +1579,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 790859872}
-  startDelay: 3
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 0
-  noteSpeed: 4
+  chart:
+  - hitTime: 3.05
+    speed: 5
+  - hitTime: 3.6
+    speed: 5
+  - hitTime: 4.15
+    speed: 5
 --- !u!4 &904504745
 Transform:
   m_ObjectHideFlags: 0
@@ -1626,9 +1632,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1912826701}
   - {fileID: 1786915652}
   - {fileID: 1085855624}
+  - {fileID: 1912826701}
   m_Father: {fileID: 1313469877}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &941022912
@@ -1662,10 +1668,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1085855621}
-  startDelay: 3
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 2
-  noteSpeed: 4
+  chart:
+  - hitTime: 6.1
+    speed: 5
+  - hitTime: 6.75
+    speed: 5
+  - hitTime: 7.1
+    speed: 5
 --- !u!4 &941022914
 Transform:
   m_ObjectHideFlags: 0
@@ -1715,7 +1726,7 @@ MonoBehaviour:
   hitKey: 33
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 3
 --- !u!61 &1085855622
@@ -1870,10 +1881,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1824038072}
-  startDelay: 5
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 3
-  noteSpeed: 2
+  chart: []
 --- !u!4 &1154370669
 Transform:
   m_ObjectHideFlags: 0
@@ -1953,8 +1963,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 138599670}
-  - {fileID: 1824038075}
   - {fileID: 1550541210}
+  - {fileID: 1824038075}
   m_Father: {fileID: 1313469877}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1303771710
@@ -1991,7 +2001,7 @@ MonoBehaviour:
   hitKey: 18
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 0
 --- !u!61 &1303771712
@@ -2184,7 +2194,7 @@ MonoBehaviour:
   hitKey: 33
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 2
 --- !u!61 &1550541208
@@ -2342,7 +2352,7 @@ MonoBehaviour:
   hitKey: 15
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 1
 --- !u!61 &1669551057
@@ -2648,7 +2658,7 @@ MonoBehaviour:
   hitKey: 15
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 3
 --- !u!61 &1786915650
@@ -2806,7 +2816,7 @@ MonoBehaviour:
   hitKey: 18
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 2
 --- !u!61 &1824038073
@@ -2964,7 +2974,7 @@ MonoBehaviour:
   hitKey: 18
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 3
 --- !u!61 &1912826699
@@ -3088,6 +3098,150 @@ Transform:
   m_Children: []
   m_Father: {fileID: 920096552}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1951086972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1951086974}
+  - component: {fileID: 1951086973}
+  - component: {fileID: 1951086975}
+  m_Layer: 0
+  m_Name: MusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1951086973
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951086972}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 84d099d40acccdf4d8524d04ab87ae87, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.52
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1951086974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951086972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.83172, y: 0.23581, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1951086975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951086972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d671d6b0c92d8294da26cc5d8781200c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicManager
+  music: {fileID: 1951086973}
+  leadIn: 1
 --- !u!1 &2085553582
 GameObject:
   m_ObjectHideFlags: 0
@@ -3119,10 +3273,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1550541207}
-  startDelay: 3
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 3
-  noteSpeed: 2
+  chart:
+  - hitTime: 4.55
+    speed: 5
+  - hitTime: 5.05
+    speed: 5
+  - hitTime: 5.55
+    speed: 5
 --- !u!4 &2085553584
 Transform:
   m_ObjectHideFlags: 0
@@ -3169,10 +3328,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 395589484723788355, guid: 79a7b1c7c49fb744ea4567bc0afce446, type: 3}
   hitZone: {fileID: 1912826698}
-  startDelay: 5
-  spawnInterval: 3
+  musicManager: {fileID: 1951086975}
   direction: 2
-  noteSpeed: 4
+  chart: []
 --- !u!4 &2086924275
 Transform:
   m_ObjectHideFlags: 0
@@ -3343,7 +3501,7 @@ MonoBehaviour:
   hitKey: 33
   perfectWindow: 0.06
   goodWindow: 0.18
-  missWindow: 0.5
+  missWindow: 0.2
   selector: {fileID: 1743156155}
   zone: 0
 --- !u!1660057539 &9223372036854775807
@@ -3355,3 +3513,4 @@ SceneRoots:
   - {fileID: 1743156153}
   - {fileID: 1313469877}
   - {fileID: 67905387}
+  - {fileID: 1951086974}

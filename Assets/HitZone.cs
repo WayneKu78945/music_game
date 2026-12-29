@@ -9,55 +9,52 @@ public class HitZone : MonoBehaviour
 
     public float perfectWindow = 0.06f;
     public float goodWindow = 0.18f;
-    public float missWindow = 0.5f;
+    public float missWindow = 0.2f;
     public ZoneSelector selector;
     public ZoneSelector.Zone zone;
 
-    private Queue<Rigidbody2D> notes = new Queue<Rigidbody2D>();
+    private List<Note> notes = new List<Note>();
 
     // 將新生成的音符加入佇列
     public void RegisterNote(Rigidbody2D note)
     {
-        notes.Enqueue(note);
+        Note noteScript = note.GetComponent<Note>();
+
+        notes.Add(noteScript);
+
+        notes.Sort((a, b) => a.hitTime.CompareTo(b.hitTime));
     }
 
     void Update()
     {
-        // 移除已不存在的音符
-        while (notes.Count > 0 && notes.Peek() == null)
-            notes.Dequeue();
+
+        notes.RemoveAll(note => note == null);
+
+        // while (notes.Count > 0 && notes.Peek() == null)
+        //     notes.Dequeue();
 
         // 沒有音符就不進行判定
         if (notes.Count == 0)
             return;
 
-        // 取得第一顆待判定音符
-        Rigidbody2D note = notes.Peek();
-
-        Vector2 velocity = note.linearVelocity;
-        float speed = velocity.magnitude;
-
-        if (speed <= 0)
-            return;
-
-        Vector2 displacement =
-            note.position - (Vector2)transform.position;
+        Note noteScript = notes[0];
 
         double offset =
-            Vector2.Dot(displacement, velocity.normalized) / speed;
+            noteScript.musicManager.SongTime - noteScript.hitTime;
 
-        if (selector != null &&
-            selector.currentZone == zone &&
-            Keyboard.current != null &&
-            Keyboard.current[hitKey].wasPressedThisFrame)
-        {
-            Judge(offset);
-        }
-        
-        else if (offset >= missWindow)
+
+        if (offset >= missWindow)
         {
             Debug.Log("Bad - 未按鍵");
             RemoveNote();
+        }
+        
+        else if (selector != null &&
+                selector.currentZone == zone &&
+                Keyboard.current != null &&
+                Keyboard.current[hitKey].wasPressedThisFrame)
+        {
+            Judge(offset);
         }
     }
 
@@ -77,7 +74,19 @@ public class HitZone : MonoBehaviour
 
     void RemoveNote()
     {
-        Rigidbody2D note = notes.Dequeue();
+        Note note = notes[0];
+
+        // Debug.Log(
+        // "HitTime: " + note.hitTime +
+        // " | SongTime: " + note.musicManager.SongTime +
+        // " | Distance: " + Vector2.Distance(
+        //     note.transform.position,
+        //     transform.position
+        //     )
+        // );
+
+        notes.RemoveAt(0);
+
         Destroy(note.gameObject);
     }
 }
