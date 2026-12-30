@@ -307,9 +307,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 233116729}
+  - {fileID: 739122353}
   - {fileID: 101010124}
   - {fileID: 1192677776}
-  - {fileID: 739122353}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &101010123
@@ -900,7 +900,15 @@ MonoBehaviour:
   hitZone: {fileID: 1786915649}
   musicManager: {fileID: 1951086975}
   direction: 2
-  chart: []
+  chart:
+  - hitTime: 26.875
+    speed: 5
+  - hitTime: 27.25
+    speed: 5
+  - hitTime: 27.625
+    speed: 5
+  - hitTime: 28
+    speed: 5
 --- !u!4 &523268531
 Transform:
   m_ObjectHideFlags: 0
@@ -1109,8 +1117,24 @@ MonoBehaviour:
     speed: 5
   - hitTime: 2.6
     speed: 5
-  - hitTime: 0
-    speed: 0
+  - hitTime: 7.45
+    speed: 5
+  - hitTime: 8.05
+    speed: 5
+  - hitTime: 8.6
+    speed: 5
+  - hitTime: 13.55
+    speed: 5
+  - hitTime: 14
+    speed: 5
+  - hitTime: 14.5
+    speed: 5
+  - hitTime: 19.4
+    speed: 5
+  - hitTime: 20.02
+    speed: 5
+  - hitTime: 20.6
+    speed: 5
 --- !u!1 &699124520
 GameObject:
   m_ObjectHideFlags: 0
@@ -1144,7 +1168,15 @@ MonoBehaviour:
   hitZone: {fileID: 138599667}
   musicManager: {fileID: 1951086975}
   direction: 3
-  chart: []
+  chart:
+  - hitTime: 29.875
+    speed: 5
+  - hitTime: 30.25
+    speed: 5
+  - hitTime: 30.625
+    speed: 5
+  - hitTime: 31
+    speed: 5
 --- !u!4 &699124522
 Transform:
   m_ObjectHideFlags: 0
@@ -1208,7 +1240,15 @@ MonoBehaviour:
   hitZone: {fileID: 15071224}
   musicManager: {fileID: 1951086975}
   direction: 1
-  chart: []
+  chart:
+  - hitTime: 25.375
+    speed: 5
+  - hitTime: 25.75
+    speed: 5
+  - hitTime: 26.125
+    speed: 5
+  - hitTime: 26.5
+    speed: 5
 --- !u!1 &739122352
 GameObject:
   m_ObjectHideFlags: 0
@@ -1276,7 +1316,15 @@ MonoBehaviour:
   hitZone: {fileID: 123136295}
   musicManager: {fileID: 1951086975}
   direction: 0
-  chart: []
+  chart:
+  - hitTime: 28.5625
+    speed: 5
+  - hitTime: 28.9375
+    speed: 5
+  - hitTime: 29.3125
+    speed: 5
+  - hitTime: 29.6875
+    speed: 5
 --- !u!4 &751149861
 Transform:
   m_ObjectHideFlags: 0
@@ -1340,7 +1388,15 @@ MonoBehaviour:
   hitZone: {fileID: 1303771711}
   musicManager: {fileID: 1951086975}
   direction: 1
-  chart: []
+  chart:
+  - hitTime: 25.5625
+    speed: 5
+  - hitTime: 25.9375
+    speed: 5
+  - hitTime: 26.3125
+    speed: 5
+  - hitTime: 26.6875
+    speed: 5
 --- !u!1 &790859871
 GameObject:
   m_ObjectHideFlags: 0
@@ -1532,7 +1588,15 @@ MonoBehaviour:
   hitZone: {fileID: 1669551056}
   musicManager: {fileID: 1951086975}
   direction: 0
-  chart: []
+  chart:
+  - hitTime: 28.375
+    speed: 5
+  - hitTime: 28.75
+    speed: 5
+  - hitTime: 29.125
+    speed: 5
+  - hitTime: 29.5
+    speed: 5
 --- !u!4 &818280812
 Transform:
   m_ObjectHideFlags: 0
@@ -1587,6 +1651,24 @@ MonoBehaviour:
   - hitTime: 3.6
     speed: 5
   - hitTime: 4.15
+    speed: 5
+  - hitTime: 10.45
+    speed: 5
+  - hitTime: 11
+    speed: 5
+  - hitTime: 11.5
+    speed: 5
+  - hitTime: 16.5
+    speed: 5
+  - hitTime: 17
+    speed: 5
+  - hitTime: 17.5
+    speed: 5
+  - hitTime: 21
+    speed: 5
+  - hitTime: 21.56
+    speed: 5
+  - hitTime: 22
     speed: 5
 --- !u!4 &904504745
 Transform:
@@ -1676,6 +1758,24 @@ MonoBehaviour:
   - hitTime: 6.75
     speed: 5
   - hitTime: 7.1
+    speed: 5
+  - hitTime: 9
+    speed: 5
+  - hitTime: 9.55
+    speed: 5
+  - hitTime: 10.05
+    speed: 5
+  - hitTime: 18.1
+    speed: 5
+  - hitTime: 18.7
+    speed: 5
+  - hitTime: 19.1
+    speed: 5
+  - hitTime: 22.4
+    speed: 5
+  - hitTime: 23
+    speed: 5
+  - hitTime: 23.5
     speed: 5
 --- !u!4 &941022914
 Transform:
@@ -1883,7 +1983,15 @@ MonoBehaviour:
   hitZone: {fileID: 1824038072}
   musicManager: {fileID: 1951086975}
   direction: 3
-  chart: []
+  chart:
+  - hitTime: 30.0625
+    speed: 5
+  - hitTime: 30.4375
+    speed: 5
+  - hitTime: 30.8125
+    speed: 5
+  - hitTime: 31.1875
+    speed: 5
 --- !u!4 &1154370669
 Transform:
   m_ObjectHideFlags: 0
@@ -3282,6 +3390,24 @@ MonoBehaviour:
     speed: 5
   - hitTime: 5.55
     speed: 5
+  - hitTime: 12.1
+    speed: 5
+  - hitTime: 12.6
+    speed: 5
+  - hitTime: 13.05
+    speed: 5
+  - hitTime: 14.9
+    speed: 5
+  - hitTime: 15.5
+    speed: 5
+  - hitTime: 16
+    speed: 5
+  - hitTime: 24.1
+    speed: 5
+  - hitTime: 24.7
+    speed: 5
+  - hitTime: 25.2
+    speed: 5
 --- !u!4 &2085553584
 Transform:
   m_ObjectHideFlags: 0
@@ -3330,7 +3456,15 @@ MonoBehaviour:
   hitZone: {fileID: 1912826698}
   musicManager: {fileID: 1951086975}
   direction: 2
-  chart: []
+  chart:
+  - hitTime: 27.0625
+    speed: 5
+  - hitTime: 27.4375
+    speed: 5
+  - hitTime: 27.8125
+    speed: 5
+  - hitTime: 28.1875
+    speed: 5
 --- !u!4 &2086924275
 Transform:
   m_ObjectHideFlags: 0
