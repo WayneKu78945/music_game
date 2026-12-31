@@ -12,8 +12,31 @@ public class HitZone : MonoBehaviour
     public float missWindow = 0.2f;
     public ZoneSelector selector;
     public ZoneSelector.Zone zone;
+    public Color pressedColor = new Color(0.1f, 0.75f, 1f, 1f);
 
     private List<Note> notes = new List<Note>();
+
+    private SpriteRenderer spriteRenderer;
+    private Color normalColor;
+    private ScoreManager scoreManager;
+
+    void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        normalColor = spriteRenderer.color;
+        scoreManager = FindAnyObjectByType<ScoreManager>();
+    }
+
+    // 目前選到這一區且按住按鍵時，格子變色
+    void UpdateHighlight()
+    {
+        bool pressed = selector != null &&
+                       selector.currentZone == zone &&
+                       Keyboard.current != null &&
+                       Keyboard.current[hitKey].isPressed;
+
+        spriteRenderer.color = pressed ? pressedColor : normalColor;
+    }
 
     // 將新生成的音符加入佇列
     public void RegisterNote(Rigidbody2D note)
@@ -27,6 +50,7 @@ public class HitZone : MonoBehaviour
 
     void Update()
     {
+        UpdateHighlight();
 
         notes.RemoveAll(note => note == null);
 
@@ -46,10 +70,13 @@ public class HitZone : MonoBehaviour
         if (offset >= missWindow)
         {
             Debug.Log("Bad - 未按鍵");
+            Report(ScoreManager.Judgment.Miss);
             RemoveNote();
         }
         
-        else if (selector != null &&
+        // 太早按（音符還沒進入判定範圍）直接忽略，音符保留
+        else if (offset > -missWindow &&
+                selector != null &&
                 selector.currentZone == zone &&
                 Keyboard.current != null &&
                 Keyboard.current[hitKey].wasPressedThisFrame)
@@ -62,14 +89,21 @@ public class HitZone : MonoBehaviour
     {
         double error = Math.Abs(offset);
 
-        if (error < perfectWindow)
-            Debug.Log("Perfect: " + error.ToString("F3"));
-        else if (error < goodWindow)
-            Debug.Log("Good: " + error.ToString("F3"));
-        else
-            Debug.Log("Bad: " + error.ToString("F3"));
+        ScoreManager.Judgment judgment =
+            error < perfectWindow ? ScoreManager.Judgment.Perfect :
+            error < goodWindow ? ScoreManager.Judgment.Good :
+            ScoreManager.Judgment.Bad;
+
+        Debug.Log(judgment + ": " + error.ToString("F3"));
+        Report(judgment);
 
         RemoveNote();
+    }
+
+    void Report(ScoreManager.Judgment judgment)
+    {
+        if (scoreManager != null)
+            scoreManager.Register(judgment, transform);
     }
 
     void RemoveNote()
